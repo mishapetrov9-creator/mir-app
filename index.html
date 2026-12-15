@@ -52,7 +52,7 @@ textarea:focus,button:focus-visible{outline:2px solid var(--ink);outline-offset:
 <div class="feel" id="feel"></div>
 
 <label for="note">Расскажи, как прошло</label>
-<textarea id="note" maxlength="500" placeholder="Что делал, что получилось, что было тяжело"></textarea>
+<textarea id="note" maxlength="300" placeholder="Что делал, что получилось, что было тяжело"></textarea>
 
 <button class="send" id="send" disabled>Отправить отчёт</button>
 <div id="msg"></div>
@@ -101,20 +101,23 @@ function show(s) {
   $('mine').textContent = s.mine;
 }
 
-async function call(body) {
-  const r = await fetch(API, {
-    method: 'POST',
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify({ initData: tg ? tg.initData : '', ...body })
+function call(body) {
+  return new Promise((resolve, reject) => {
+    const cb = 'cb' + Date.now() + Math.floor(Math.random() * 1000);
+    const q = new URLSearchParams({ ...body, initData: tg ? tg.initData : '', cb });
+    const s = document.createElement('script');
+    const t = setTimeout(() => done(new Error('нет ответа от скрипта')), 20000);
+    function done(err, data) { clearTimeout(t); delete window[cb]; s.remove(); err ? reject(err) : resolve(data); }
+    window[cb] = j => j.ok ? done(null, j.stats) : done(new Error(j.error));
+    s.onerror = () => done(new Error('скрипт недоступен'));
+    s.src = API + '?' + q;
+    document.head.appendChild(s);
   });
-  const j = await r.json();
-  if (!j.ok) throw new Error(j.error);
-  return j.stats;
 }
 
 async function load() {
   try { show(await call({ action: 'stats' })); }
-  catch (e) { $('people').textContent = 'Ошибка v2: ' + e.message + '. Данные Telegram: ' + (tg && tg.initData ? tg.initData.length : 0) + ' симв.'; }
+  catch (e) { $('people').textContent = 'Ошибка v3: ' + e.message + '. Данные Telegram: ' + (tg && tg.initData ? tg.initData.length : 0) + ' симв.'; }
 }
 
 $('send').onclick = async () => {
