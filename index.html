@@ -114,7 +114,7 @@ async function call(body) {
 
 async function load() {
   try { show(await call({ action: 'stats' })); }
-  catch (e) { $('people').textContent = 'Не удалось загрузить данные. Открой приложение из Telegram.'; }
+  catch (e) { $('people').textContent = 'Ошибка v2: ' + e.message + '. Данные Telegram: ' + (tg && tg.initData ? tg.initData.length : 0) + ' симв.'; }
 }
 
 $('send').onclick = async () => {
@@ -127,7 +127,7 @@ $('send').onclick = async () => {
     $('note').value = '';
     if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
   } catch (e) {
-    say('Не получилось отправить. Попробуй ещё раз.', true);
+    say('Не получилось отправить: ' + e.message, true);
   }
   check();
 };
