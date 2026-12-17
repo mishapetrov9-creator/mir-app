@@ -3,102 +3,297 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Мир</title>
+<title>Пространство Мир</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{--bg:#eceff2;--card:#fff;--ink:#14202c;--mut:#6b7886;--line:#d5dbe1;--ac:#e2452b}
+:root{--bg:#111820;--card:#252B32;--tx:#F1F1EF;--w:#fff;--mut:#92979B;--lt:#D9DADD;--ln:rgba(241,241,239,.14)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;padding:20px 16px 32px;max-width:520px;margin-inline:auto}
-h1{font-size:15px;font-weight:600;color:var(--mut);margin:0 0 4px}
-.big{font-size:88px;line-height:1;font-weight:800;letter-spacing:-3px;margin:0}
-.sub{color:var(--mut);margin:6px 0 0}
-.lanes{height:18px;margin:20px 0;background:repeating-linear-gradient(var(--line) 0 2px,transparent 2px 6px)}
-.me{display:flex;gap:12px}
-.me div{flex:1;background:var(--card);border-radius:14px;padding:14px}
-.me b{display:block;font-size:30px;font-weight:800}
-.me span{color:var(--mut);font-size:14px}
-.me .hot b{color:var(--ac)}
-h2{font-size:20px;margin:28px 0 12px}
+[hidden]{display:none!important}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Inter,-apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:520px;margin:0 auto;padding:18px 16px 104px;overflow-x:hidden}
+h1,h2,.logo,.big{font-family:Manrope,Inter,system-ui,sans-serif}
+h1{font-size:30px;line-height:1.1;font-weight:800;letter-spacing:-.8px;margin:0 0 10px}
+h2{font-size:20px;font-weight:800;letter-spacing:-.3px;margin:30px 0 12px}
+p{margin:0 0 8px}
+.mut{color:var(--mut)}.sm{font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+.logo{font-weight:800;font-size:14px;letter-spacing:.16em;margin-bottom:14px}
+.ph{position:relative;overflow:hidden;background:linear-gradient(145deg,#2d343c,#1a2129)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.12)}
+.ov{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 14px;background:linear-gradient(transparent,rgba(17,24,32,.94))}
+.ov b{display:block;font-family:Manrope,Inter,sans-serif;font-weight:800;font-size:19px;line-height:1.15;color:var(--w)}
+.ov small{display:block;margin-top:4px;color:var(--lt);font-size:13px;line-height:1.35}
+.hero{border-radius:6px;aspect-ratio:5/6}
+.hero h1{color:var(--w);margin:0 0 8px}.hero p{color:var(--lt);margin:0}
+.bn{border-radius:6px;aspect-ratio:16/8;margin-bottom:14px}
+.cvs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cv{border:0;padding:0;border-radius:6px;aspect-ratio:4/5;text-align:left;display:block;width:100%}
+.card{background:var(--card);border-radius:6px;padding:16px;margin-bottom:10px}
+.card p:last-child{margin-bottom:0}
+.btn{display:block;width:100%;padding:15px;border:0;border-radius:6px;background:var(--lt);color:var(--bg);font-weight:600;font-size:16px;margin-top:12px;text-align:center}
+.btn.o{background:none;color:var(--tx);border:1.5px solid var(--ln)}
+.btn:disabled{opacity:.35}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1.5px solid var(--line);background:var(--card);border-radius:20px;padding:9px 15px;font:inherit;color:var(--ink)}
-.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.feel{display:flex;gap:8px;margin-top:6px}
-.feel button{flex:1;font-size:26px;padding:8px 0;border:1.5px solid var(--line);background:var(--card);border-radius:12px}
-.feel button.on{border-color:var(--ink);background:#dfe5ea}
+.chip{border:1.5px solid var(--ln);background:none;border-radius:6px;padding:9px 13px;font-size:14px;color:var(--mut)}
+.chip.on{background:var(--lt);color:var(--bg);border-color:var(--lt);font-weight:600}
+.wkc{display:block;width:100%;text-align:left;background:var(--card);border:0;border-radius:6px;padding:13px 14px;margin-bottom:8px}
+.wkc b{display:block}.wkc span{color:var(--mut);font-size:14px}
+.feel{display:flex;gap:8px}
+.feel button{flex:1;background:var(--card);border:1.5px solid transparent;border-radius:6px;padding:8px 0;font-size:24px;line-height:1.2}
+.feel small{display:block;font-size:12px;color:var(--mut)}
+.feel button.on{border-color:var(--w)}
 label{display:block;margin:18px 0 8px;font-weight:600}
-textarea{width:100%;min-height:96px;border:1.5px solid var(--line);border-radius:12px;padding:12px;font:inherit;color:var(--ink);background:var(--card);resize:vertical}
-textarea:focus,button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.send{width:100%;margin-top:20px;padding:15px;border:0;border-radius:14px;background:var(--ac);color:#fff;font:inherit;font-weight:700;font-size:17px}
-.send:disabled{opacity:.45}
-#msg{min-height:22px;margin-top:12px;text-align:center;color:var(--mut)}
-#msg.err{color:var(--ac)}
+input,select,textarea{width:100%;background:var(--card);border:1.5px solid transparent;border-radius:6px;padding:12px}
+textarea{min-height:100px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--w);outline-offset:2px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:16px}.chk input{width:22px;height:22px;margin:2px 0 0;flex:none}
+.bars{display:flex;gap:8px;align-items:flex-end;height:104px;margin-top:14px}
+.bars div{flex:1;text-align:center;font-size:12px;color:var(--mut)}
+.bars span{display:block}.bars i{display:block;background:var(--tx);border-radius:2px;margin:3px 0}
+.big{font-size:64px;line-height:1;font-weight:800;letter-spacing:-2px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--ln)}
+.ar{display:flex;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--ln);padding:14px 0}
+.ar .ph{width:84px;height:84px;flex:none;border-radius:6px}
+.ar b{display:block;line-height:1.25}
+.stat{display:flex;gap:8px}.stat .card{flex:1;padding:14px 12px}.stat b{display:block;font-family:Manrope,Inter,sans-serif;font-size:28px;font-weight:800}
+.ava{width:56px;height:56px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;font:800 22px Manrope,Inter,sans-serif;margin-bottom:12px}
+.tag{display:inline-block;border:1px solid var(--ln);border-radius:4px;padding:1px 7px;font-size:12px;color:var(--mut);margin-bottom:8px}
+.ex{margin:0;padding-left:22px}.ex li{padding:9px 0 9px 4px;border-bottom:1px solid var(--ln)}.sp{text-align:right}.card .row:last-child{border-bottom:0}
+.acts{display:grid;gap:8px;margin-top:12px}
+.act{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:1.5px solid transparent;border-radius:6px;padding:16px}
+.act i{font:800 13px Manrope,Inter,sans-serif;font-style:normal;color:var(--mut);width:22px;flex:none}
+.act b{display:block;font-weight:600}.act span{color:var(--mut);font-size:14px}
+.act em{margin-left:auto;font-style:normal;color:var(--mut);font-size:20px}
+.act:active{border-color:var(--w)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--bg);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:14px 0;background:none;border:0;font-size:12px;color:var(--mut)}
+nav button.on{color:var(--w);font-weight:600;box-shadow:inset 0 2px 0 var(--w)}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(74px + env(safe-area-inset-bottom));max-width:488px;margin:0 auto;background:var(--w);color:var(--bg);padding:12px 14px;border-radius:6px;font-weight:600;text-align:center;display:none;z-index:9}
 </style>
 </head>
 <body>
-<h1>Сегодня Мир потренировался</h1>
-<p class="big" id="today">–</p>
-<p class="sub" id="people">Загружаем данные…</p>
-<div class="lanes"></div>
-
-<div class="me">
-  <div class="hot"><b id="streak">–</b><span>дней подряд</span></div>
-  <div><b id="mine">–</b><span>тренировок всего</span></div>
-</div>
-
-<h2>Как прошла тренировка?</h2>
-<div class="chips" id="sports"></div>
-
-<label>Самочувствие</label>
-<div class="feel" id="feel"></div>
-
-<label for="note">Расскажи, как прошло</label>
-<textarea id="note" maxlength="300" placeholder="Что делал, что получилось, что было тяжело"></textarea>
-
-<button class="send" id="send" disabled>Отправить отчёт</button>
-<div id="msg"></div>
+<main id="v"></main>
+<nav>
+  <button data-a="go" data-v="home">Главная</button>
+  <button data-a="go" data-v="train">Тренировки</button>
+  <button data-a="go" data-v="comm">Сообщество</button>
+  <button data-a="go" data-v="media">Медиа</button>
+  <button data-a="go" data-v="me">Профиль</button>
+</nav>
+<div id="toast"></div>
 
 <script>
-// Вставьте сюда ссылку на веб-приложение из Google Apps Script
 const API = 'https://script.google.com/macros/s/AKfycbwNaP2G1kUkGqXU9FtHMpqe4eJ_zNBAF3khrP9fSqeoF7Nen9Z3d93OlQtItzfZMr_5/exec';
+const BOT = 'https://t.me/bobik_number_one_bot';
+const CHANNEL = 'https://t.me/mir_insidee';
+const MUSIC = 'https://music.yandex.ru/playlists/e7cdfefe-eb9d-9362-8314-9ef19c98895c';
+const NOTE = 'Это ориентиры, а не медицинские рекомендации. Нагрузку подбирай по самочувствию.';
 
-const SPORTS = ['Бег','Мотокросс','Тяжёлая атлетика','Зал','Вело','Плавание','Единоборства','Йога','Другое'];
-const FEEL = ['😩','😕','😐','🙂','🔥'];
-let sport = null, feel = 0;
+// Тренировки зала: 10 по группам мышц
+const G = (n, goal, ex) => [n, goal, 'Штанга, гантели, тренажёры', '50–60 мин', '3–4 подхода на упражнение', ex, '60–90 сек между подходами (в базовых упражнениях до 2 минут)', '5 минут: ходьба, дыхание, растяжка нагруженных мышц'];
+const GYM = [
+  G('Грудь', 'Сила и объём груди', ['Жим штанги лёжа — 4 × 8–10', 'Жим гантелей на наклонной скамье — 3 × 10–12', 'Разводки гантелей лёжа — 3 × 12–15', 'Отжимания — 2 подхода до техничного максимума']),
+  G('Спина', 'Сила и ширина спины', ['Тяга верхнего блока — 4 × 10–12', 'Тяга штанги в наклоне — 4 × 8–10', 'Тяга гантели одной рукой — 3 × 10–12 на сторону', 'Гиперэкстензия — 3 × 12–15']),
+  G('Ноги', 'Сила и объём ног', ['Приседания со штангой — 4 × 8–10', 'Жим ногами — 3 × 10–12', 'Сгибания ног в тренажёре — 3 × 12', 'Подъёмы на носки стоя — 3 × 15']),
+  G('Ягодицы', 'Ягодичные и задняя поверхность бедра', ['Ягодичный мостик со штангой или гантелью — 4 × 10–12', 'Румынская тяга — 3 × 10–12', 'Выпады с гантелями — 3 × 10 на ногу', 'Отведение ноги в блоке или тренажёре — 3 × 15 на ногу']),
+  G('Плечи', 'Сила и устойчивость плеч', ['Жим гантелей сидя — 4 × 8–10', 'Махи гантелей в стороны — 3 × 12–15', 'Махи в наклоне — 3 × 12–15', 'Шраги с гантелями — 3 × 12']),
+  G('Руки', 'Бицепс и трицепс', ['Подъём штанги на бицепс — 3 × 10', 'Молотки с гантелями — 3 × 12', 'Французский жим лёжа — 3 × 10', 'Разгибания на блоке — 3 × 12–15']),
+  G('Пресс и кор', 'Пресс, поясница, стабилизаторы', ['Планка — 3 × 45–60 сек', 'Скручивания на блоке — 3 × 12–15', 'Подъём ног в висе — 3 × 10–12', 'Русский твист — 3 × 20']),
+  G('Грудь и трицепс', 'Жимовой день', ['Жим штанги лёжа — 4 × 8–10', 'Отжимания на брусьях — 3 × 8–12', 'Жим гантелей на наклонной скамье — 3 × 10–12', 'Разгибания на блоке — 3 × 12']),
+  G('Спина и бицепс', 'Тяговый день', ['Подтягивания — 4 × 6–10', 'Тяга штанги в наклоне — 4 × 8–10', 'Тяга нижнего блока — 3 × 12', 'Подъём гантелей на бицепс — 3 × 10–12']),
+  G('Всё тело', 'Базовая работа на всё тело', ['Приседания со штангой — 3 × 8–10', 'Жим штанги лёжа — 3 × 8–10', 'Становая тяга в лёгком или среднем весе — 3 × 6–8', 'Жим штанги стоя — 3 × 8–10'])];
+// Форматы (они же варианты в отчёте): [название, файл картинки, описание, тренировки]
+const CATS = [
+  ['Улица', 'street', 'Турники, брусья, дворы и открытый воздух.', [
+    ['Базовый круг', 'Общая выносливость, вход в ритм', 'Турник, брусья', '20–25 мин', '3 круга', ['Подтягивания — 5–8 раз', 'Отжимания на брусьях — 8–12 раз', 'Приседания — 15 раз', 'Вис на турнике — 30 сек'], '60–90 сек между кругами', '5 минут: ходьба, растяжка груди, плеч и спины'],
+    ['Верх тела', 'Сила верха, плечи, спина', 'Турник, брусья', '25–30 мин', '4 круга', ['Подтягивания широким хватом — 5–6 раз', 'Отжимания на брусьях — 6–10 раз', 'Подъём колен к груди в висе — 10 раз', 'Отжимания от скамьи или брусьев — 10–12 раз'], '90 сек между кругами', '5 минут: расслабленный вис, растяжка плеч, груди и трицепса'],
+    ['Взрыв', 'Динамика, дыхалка', 'Турник, брусья', '15–20 мин', '5 кругов', ['Подтягивания — 4–6 раз', 'Отжимания на брусьях — 6–8 раз', 'Выпрыгивания из приседа — 10 раз', 'Бег на месте — 30 сек'], '60 сек между кругами', '5 минут: ходьба, дыхание, растяжка ног и плеч'],
+    ['Статика', 'Выносливость, контроль', 'Турник, брусья', '15–20 мин', '3 круга', ['Вис на турнике — 40–60 сек', 'Удержание на брусьях на прямых руках — 30–40 сек', 'Планка — 45 сек', 'Уголок на турнике, колени к груди — 15 сек'], '60 сек между кругами', '3–5 минут: растяжка предплечий, плеч и спины'],
+    ['Низ и кор', 'Ноги и пресс', 'Турник или скамья, ровная площадка', '20–25 мин', '3 круга', ['Приседания — 20 раз', 'Выпады — 10 раз на каждую ногу', 'Подъём ног в висе или лёжа — 10–12 раз', 'Планка — 45 сек'], '60–90 сек между кругами', '5 минут: ходьба, растяжка бёдер, ягодиц и икр']]],
+  ['Домашние', 'home', 'Движение дома: свой вес и минимум оборудования.', [
+    ['Гиря: база', 'Сила, задняя поверхность бедра, дыхалка', 'Гиря', '20–25 мин', '3 круга', ['Махи гирей двумя руками — 15 раз', 'Приседания с гирей у груди — 10 раз', 'Тяга гири в наклоне — по 10 раз на каждую руку', 'Скручивания на пресс — 12 раз'], '60–90 сек между кругами', '5 минут: ходьба, растяжка задней поверхности бедра и поясницы'],
+    ['Гантели: верх', 'Плечи, руки, спина', 'Гантели (или две гири)', '20–25 мин', '3 круга', ['Жим гантелей стоя или сидя — 10 раз', 'Тяга гантелей в наклоне к поясу — 10 раз', 'Подъём гантелей на бицепс — 12 раз', 'Разгибание гантели на трицепс из-за головы — 12 раз'], '60 сек между кругами', '5 минут: растяжка плеч, груди и рук'],
+    ['Скакалка: кардио', 'Дыхалка, координация', 'Скакалка', '15–20 мин', '5 кругов (или на время)', ['Прыжки на скакалке — 60 сек', 'Приседания без веса или с гантелью — 15 раз', 'Планка на прямых руках — 30 сек'], '30 сек после каждого круга', '5 минут: ходьба, растяжка икр и бёдер'],
+    ['Коврик: кор', 'Пресс, поясница, статика', 'Коврик', '15–20 мин', '3 круга', ['Скручивания на пресс — 20 раз', 'Подъём прямых или согнутых ног лёжа — 12 раз', 'Планка на локтях — 45 сек', 'Велосипед — 20 раз (по 10 на сторону)'], '45 сек между кругами', '3–5 минут: поза ребёнка, растяжка поясницы и пресса'],
+    ['Гиря: взрыв', 'Мощность, дыхалка', 'Гиря', '15–20 мин', '4 круга', ['Махи гирей одной рукой со сменой рук — по 10 раз на каждую', 'Трастеры с гирей — 8 раз', 'Бёрпи без отжимания — 6 раз'], '60 сек между кругами', '5 минут: ходьба, растяжка бёдер, плеч и спины']]],
+  ['Табата', 'tabata', 'Короткие интервалы: 20 секунд работы, 10 отдыха.', [
+    ['Гиревая табата', 'Дыхалка и всё тело', 'Гиря (16 кг или любая доступная)', '~20 мин', '4 раунда по 4 минуты: 8 подходов, 20 сек работа / 10 сек отдых', ['Раунд 1, ноги: приседания с гирей у груди', 'Раунд 2, взрывная сила: махи гирей двумя руками', 'Раунд 3, верх: жим гири двумя руками с груди или одной с чередованием', 'Раунд 4, кор: русский твист с гирей сидя'], '10 сек между подходами, 1–2 минуты между раундами', '5 минут: ходьба, дыхание, растяжка'],
+    ['Свой вес: ярость', 'Выносливость без железа', 'Коврик или ровный пол', '~15 мин', '3 раунда по 4 минуты: 8 подходов, 20 сек работа / 10 сек отдых', ['Раунд 1, грудь и руки: отжимания (можно с колен)', 'Раунд 2, ноги: выпрыгивания из приседа', 'Раунд 3, дыхалка и кор: бёрпи без отжимания'], '10 сек между подходами, 1 минута между раундами', '5 минут: ходьба, растяжка груди, плеч и ног'],
+    ['Стальной кор', 'Пресс, поясница и стабилизаторы', 'Коврик', '~12 мин', '2 раунда по 4 минуты (20 / 10) и финишер', ['Раунд 1, динамика: велосипед', 'Раунд 2, статика: планка на локтях (20 сек держишь, 10 отдыхаешь)', 'Финишер: подъём ног лёжа, один подход без таймера, остановись, когда техника ломается'], '10 сек между подходами, 1 минута между раундами', '3–5 минут: поза ребёнка, растяжка пресса и поясницы'],
+    ['Кроссфит-микс', 'Формат WOD в табате, для подготовленных', 'Гиря, гантели или блин, коврик', '~20 мин', '4 раунда по 4 минуты: 8 подходов, 20 сек работа / 10 сек отдых', ['Раунд 1: трастеры с гирей или гантелями', 'Раунд 2: бёрпи', 'Раунд 3: тяга гири или гантели в наклоне к поясу, руки чередуй', 'Раунд 4: скакалка или прыжки на месте'], '10 сек между подходами, 1–2 минуты между раундами', '5 минут: ходьба, дыхание, растяжка всего тела'],
+    ['Безжалостная табата', 'Максимальный пульс, только для подготовленных', 'Без инвентаря', '12 мин', '3 упражнения по 4 минуты подряд: 8 подходов, 20 сек работа / 10 сек отдых', ['Упражнение 1: бёрпи', 'Упражнение 2: выпрыгивания из приседа', 'Упражнение 3: отжимания'], 'Между упражнениями без паузы. Если закружилась голова, остановись и отдохни', '5–10 минут: ходьба, дыхание, растяжка ног и груди']]],
+  ['Кроссфит', 'crossfit', 'Функциональная культура: комплексы, события, атлеты.', [
+    ['Лестница дьявола', 'Пульс и выносливость', 'Гиря, скакалка', '15–20 мин', 'Лестница от 1 до 6 повторений', ['Раунд 1: 1 мах гирей двумя руками + 1 бёрпи', 'Раунд 2: 2 маха + 2 бёрпи', 'Раунд 3: 3 маха + 3 бёрпи', 'Раунд 4: 4 маха + 4 бёрпи', 'Раунд 5: 5 махов + 5 бёрпи', 'Раунд 6: 6 махов + 6 бёрпи', 'Финишер: 2 минуты прыжков на скакалке или на месте'], '15–20 сек между раундами', '5 минут: ходьба, дыхание, растяжка спины и ног'],
+    ['Трастер-микс', 'Сила и выносливость, ноги и плечи в связке', 'Гиря или гантели', '20–25 мин', '4 круга: 40 сек работа / 20 сек отдых', ['Трастеры с гирей — 40 сек', 'Махи гирей двумя руками — 40 сек', 'Отжимания (можно с колен) — 40 сек', 'Планка на локтях — 40 сек', 'Финишер: 20 скручиваний на пресс'], '20 сек между упражнениями, 90 сек между кругами', '5 минут: ходьба, растяжка плеч, бёдер и спины'],
+    ['Скакалочный ад', 'Координация и дыхалка', 'Скакалка, гантели или гиря, коврик', '~20 мин', '5 раундов на время', ['Прыжки на скакалке — 60 сек', 'Приседания с гантелями или гирей у груди — 10 раз', 'Отжимания — 10 раз', 'Подъём ног лёжа — 10 раз'], '60 сек между раундами', '5 минут: ходьба, растяжка икр, бёдер и пресса'],
+    ['Становая пирамида', 'Сила спины и ног', 'Гиря', '15–20 мин', '6 подходов, число повторов растёт', ['Подход 1: 5 становых тяг с гирей', 'Подход 2: 6 тяг', 'Подход 3: 7 тяг', 'Подход 4: 8 тяг', 'Подход 5: 9 тяг', 'Подход 6: 10 тяг', 'Финишер: планка на прямых руках — 1 минута'], '60 сек между подходами', '5 минут: ходьба, растяжка поясницы и задней поверхности бедра'],
+    ['Бёрпи-челлендж', 'Проверка выносливости', 'Гантели или гиря, коврик', '10–12 мин', '10 раундов, каждая минута начинается с нового раунда', ['5 бёрпи', '5 махов гирей двумя руками', '5 отжиманий', 'В 10-м раунде добавь 10 выпрыгиваний'], 'Остаток минуты. Не уложился — начинай следующий раунд сразу. Если техника рушится, уменьши повторы', '5 минут: ходьба, дыхание, растяжка плеч и ног']]],
+  ['Пробежки', 'probezhki', 'Город, природа, совместные дистанции.', [
+    ['Беговая лестница-микс', 'Дыхалка, взрывная сила, смена темпов', 'Кроссовки, ровная площадка', '25–30 мин', 'Разминка 5 мин (лёгкий бег, махи ногами, вращения коленями и плечами) и 5 отрезков по 100 м', ['100 м спокойно + 10 приседаний', '100 м быстро + 8 выпрыгиваний', '100 м с пульсом выше среднего + 6 отжиманий', '100 м спокойно + 10 выпадов на каждую ногу', '100 м максимально быстро + планка 20 сек'], 'Ходьба между отрезками до восстановления дыхания', '5 минут: ходьба, растяжка икр и квадрицепсов'],
+    ['Бег + свой вес', 'Выносливость, дыхалка, взрывная сила', 'Кроссовки, ровная площадка', '20–25 мин', 'Разминка 5 мин и 5 кругов', ['Бег 200 м в среднем темпе', '10 приседаний (можно с выпрыгиванием)', '8 отжиманий (можно с колен)', '10 выпадов, по 5 на каждую ногу'], '60 сек ходьбой после каждого круга', '5 минут: ходьба, растяжка квадрицепсов, икр и спины'],
+    ['Метроном', 'Чувство темпа, выносливость, контроль', 'Кроссовки, телефон с метрономом', '30 мин', 'Разминка 5 мин, 20 минут ровного бега в ритме 160–170 шагов в минуту, заминка', ['Бег 20 минут в ритме метронома', 'Раз в 5 минут остановка на 30 сек: 10 приседаний', '10 подъёмов на носки', '10 махов руками назад'], '30 сек раз в 5 минут', '5 минут: ходьба, глубокое дыхание, растяжка икр'],
+    ['Интервалы 400', 'Скорость и выносливость', 'Кроссовки, стадион или ровная дорога', '35–40 мин', 'Разминка 10 мин лёгкого бега, 8 отрезков по 400 м, заминка', ['8 отрезков по 400 м в быстром, но контролируемом темпе', 'Темп ровный: последний отрезок не должен быть медленнее первого', 'Не уходи в максимум с первого отрезка, следи за дыханием и техникой'], '90 сек трусцой или шагом между отрезками', '10 минут: лёгкий бег или ходьба, растяжка икр, бёдер и ягодиц'],
+    ['Длительный бег', 'Аэробная база, спокойный темп', 'Кроссовки, вода', '60 мин и больше', 'Непрерывный бег в разговорном темпе', ['5 минут ходьбы или лёгкого бега', '50 минут и больше ровного бега, ты можешь говорить фразами', '5 минут лёгкого бега на выходе'], 'При необходимости короткие паузы шагом', '5–10 минут: ходьба, растяжка икр, бёдер и ягодиц']]],
+  ['Тренажёрный зал', 'zal', 'Железо, ритм, серии: 10 тренировок по группам мышц.', GYM],
+  ['Йога', 'yoga', 'Дыхание, гибкость, внимание. Без готовых программ: ты знаешь, чем заниматься.', []],
+  ['Своя тренировка', 'own', 'Тренировался по-своему? Запиши это в Мир как отчёт.', []]];
+// Редакционные материалы (примеры редакции, не истории участников)
+const ART = [
+  ['Истории', 'С чего начинается Мир', '2026-12-16', 'Зачем нужно это пространство.', 'Пространство Мир — место, где спорт виден без лица и без оценок. Здесь важен не результат на табло, а сам факт движения. Бегун, мотокроссмен, штангист и человек, который впервые вышел на пробежку, — равноправные участники.', 'media1'],
+  ['Люди', 'Кого мы ищем', '2026-12-16', 'Какие истории попадут в редакцию.', 'Нам интересны не рекорды, а маршруты: как человек пришёл в своё направление, что в нём держит, что изменилось. Прислать историю можно в разделе «Сообщество». Мы оформим материал и опубликуем его после проверки и с твоего согласия.', 'media2'],
+  ['Спортивная культура', 'Тренировка как привычка', '2026-12-16', 'Почему регулярность важнее героизма.', 'Любая спортивная культура держится на простом: прийти, сделать, вернуться завтра. Серия дней в приложении — не соревнование, а способ заметить собственный ритм.', 'media3'],
+  ['За пределами зала', 'Движение в городе', '2026-12-16', 'Спорт начинается за дверью.', 'Лестница вместо лифта, турник во дворе, дорога домой пешком. Мы будем собирать истории о движении, которое не требует абонемента.', 'media4']];
+const FMT = ['Все', 'Истории', 'Люди', 'Спортивная культура', 'За пределами зала', 'События', 'Видео'];
+const TYPES = ['История', 'Фото', 'Видео', 'Результат', 'Рассказ о направлении', 'Мероприятие'];
+const PHR = ['Движение объединяет.', 'У каждого свой маршрут.', 'Неважно, с чего начинается твой путь.', 'Главное — люди.'];
+const FEEL = ['😩', '😕', '😐', '🙂', '🔥'];
+const DAYS = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
 
+const S = { tab: 'home', sub: null, data: null, err: 0, fmt: 'Все', dir: null, wk: '', feel: 0, busy: 0 };
 const tg = window.Telegram && Telegram.WebApp;
-if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor('#eceff2'); tg.setBackgroundColor('#eceff2'); } catch (e) {} }
-
-const $ = id => document.getElementById(id);
-
-function build(box, items, onPick) {
-  items.forEach((t, i) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.textContent = t;
-    b.className = box === $('sports') ? 'chip' : '';
-    b.onclick = () => {
-      [...box.children].forEach(c => c.classList.remove('on'));
-      b.classList.add('on');
-      onPick(t, i);
-      check();
-    };
-    box.appendChild(b);
-  });
+if (tg) {
+  tg.ready(); tg.expand();
+  try { tg.setHeaderColor('#111820'); tg.setBackgroundColor('#111820'); tg.setBottomBarColor('#111820'); } catch (e) {}
+  if (tg.BackButton) tg.BackButton.onClick(() => S.sub && S.sub.k === 'w' ? nav('train', { k: S.sub.t, n: S.sub.n }) : nav(S.tab));
 }
-build($('sports'), SPORTS, t => sport = t);
-build($('feel'), FEEL, (t, i) => feel = i + 1);
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const im = n => '<img src="img/' + n + '.jpg" alt="" loading="lazy" onerror="this.remove()">';
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const dm = d => d.slice(8) + '.' + d.slice(5, 7) + '.' + d.slice(0, 4);
+const cv = (img, t, s, to) => '<button class="cv ph" data-a="open" data-v="' + esc(to) + '">' + im(img) + '<span class="ov"><b>' + esc(t) + '</b><small>' + esc(s) + '</small></span></button>';
+const bn = (img, t) => '<div class="bn ph">' + im(img) + '<span class="ov"><b>' + esc(t) + '</b></span></div>';
+const empty = t => '<div class="card"><p class="mut">' + t + '</p></div>';
 
-function check() { $('send').disabled = !sport; }
+function nav(tab, sub) {
+  S.tab = tab; S.sub = sub || null; draw(); scrollTo(0, 0);
+}
+function isForm() { return S.sub && (S.sub.k === 'rep' || S.sub.k === 'sub'); }
+function toast(t) {
+  const e = $('toast'); e.textContent = t; e.style.display = 'block';
+  clearTimeout(toast.t); toast.t = setTimeout(() => e.style.display = 'none', 3500);
+}
 
-function say(text, err) { $('msg').textContent = text; $('msg').className = err ? 'err' : ''; }
+function draw() {
+  const k = S.sub && S.sub.k, t = S.tab;
+  let h;
+  if (t === 'home') h = home();
+  else if (t === 'train') h = k === 'rep' ? report() : k === 'w' ? wpage(S.sub) : k ? page(S.sub) : train();
+  else if (t === 'media') h = k === 'art' ? article(S.sub.n) : media();
+  else if (t === 'comm') h = k === 'sub' ? submit() : comm();
+  else h = me();
+  $('v').innerHTML = h;
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.v === t));
+  if (tg && tg.BackButton) S.sub ? tg.BackButton.show() : tg.BackButton.hide();
+}
 
-function show(s) {
-  $('today').textContent = s.today;
-  $('people').textContent = s.today === 0
-    ? 'Пока тихо. Можно стать первым.'
-    : 'Участников сегодня: ' + s.people;
-  $('streak').textContent = s.streak;
-  $('mine').textContent = s.mine;
+const bars = w => { const m = Math.max(1, ...w.map(x => x[1]));
+  return '<div class="bars">' + w.map(x => '<div><span>' + x[1] + '</span><i style="height:' + (4 + 60 * x[1] / m) + 'px"></i><span>' + DAYS[new Date(x[0] + 'T12:00:00').getDay()] + '</span></div>').join('') + '</div>'; };
+const loading = () => '<div class="card"><p class="mut">' + (S.err ? 'Не удалось загрузить данные.' : 'Загружаем данные…') + '</p>' + (S.err ? '<button class="btn o" data-a="retry">Повторить</button>' : '') + '</div>';
+const arRow = i => '<button class="ar" data-a="open" data-v="media|art|' + i + '"><div class="ph">' + im(ART[i][5]) + '</div><div><span class="tag">' + ART[i][1 - 1 + 0] + '</span><b>' + esc(ART[i][1]) + '</b><span class="mut sm">' + esc(ART[i][3]) + '</span></div></button>';
+
+function home() {
+  const d = S.data;
+  return '<div class="logo">ПРОСТРАНСТВО МИР</div>' +
+    '<div class="hero ph">' + im('hero') + '<div class="ov"><h1>Здесь каждый движется по-своему</h1><p>Твой Мир. Твоё движение. Твоё пространство.</p></div></div>' +
+    '<p class="mut" style="margin-top:12px">' + PHR[new Date().getDate() % 4] + '</p>' +
+    '<h2>Активность пространства</h2>' +
+    (d ? '<div class="card"><div class="big">' + d.today + '</div><p class="mut">' + (d.today ? 'отчётов сегодня, участников: ' + d.people : 'Сегодня пока тихо. Можно стать первым.') + '</p>' + bars(d.week) + '</div>' : loading()) +
+    '<div class="acts">' +
+    '<button class="act" data-a="go" data-v="train"><i>01</i><div><b>Выбрать тренировку</b><span>Форматы и готовые программы</span></div><em>→</em></button>' +
+    '<button class="act" data-a="rep"><i>02</i><div><b>Записать тренировку</b><span>Отчёт за несколько секунд</span></div><em>→</em></button>' +
+    '<button class="act" data-a="music"><i>03</i><div><b>Музыка для тренировки</b><span>Плейлист Мира в Яндекс Музыке</span></div><em>↗</em></button>' +
+    '</div>' +
+    '<h2>Последнее в медиа</h2>' + arRow(0) + arRow(1) +
+    '<h2>Сообщество</h2><div class="card"><p>Общайся с участниками в Telegram-канале пространства. Историю, фото или рассказ о мероприятии можно прислать в редакцию: публикуем после проверки и с твоего согласия.</p></div>' +
+    '<div class="acts"><button class="act" data-a="chan"><div><b>Открыть Telegram-канал</b><span>Общение участников и новости</span></div><em>↗</em></button>' +
+    '<button class="act" data-a="subm"><div><b>Предложить материал</b><span>История, фото или рассказ о мероприятии</span></div><em>→</em></button></div>';
+}
+
+function train() {
+  const d = S.data, ks = d ? Object.keys(d.by).sort((a, b) => d.by[b] - d.by[a]) : [];
+  return '<h1>Тренировки</h1><p class="mut">Выбирай формат или направление. Или просто запиши свою тренировку.</p>' +
+    '<button class="btn" data-a="rep">Записать тренировку</button>' +
+    '<h2>Форматы</h2><div class="cvs">' + CATS.map(c => cv(c[1], c[0], c[2], 'train|cat|' + c[0])).join('') + '</div>' +
+    '<h2>Сегодня по форматам</h2>' +
+    (d ? (ks.length ? ks.map(k => '<div class="row"><span>' + esc(k) + '</span><b>' + d.by[k] + '</b></div>').join('') : empty('Сегодня пока никто не записался.')) : loading());
+}
+
+function page(sub) {
+  const it = CATS.find(x => x[0] === sub.n) || CATS[0];
+  const w = it[3] || [];
+  return '<div class="bn ph" style="aspect-ratio:4/3">' + im(it[1]) + '</div><h1>' + esc(it[0]) + '</h1><p class="mut">' + esc(it[2]) + '</p>' +
+    (w.length ? '<h2>Тренировки</h2>' + w.map((x, i) => '<button class="wkc" data-a="wd" data-v="' + sub.k + '|' + esc(it[0]) + '|' + i + '"><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + ' · ' + esc(x[3]) + '</span></button>').join('') : '') +
+    '<button class="btn" data-a="rep" data-d="' + esc(it[0]) + '">Записать тренировку</button>';
+}
+
+function wpage(sub) {
+  const it = CATS.find(x => x[0] === sub.n), w = it[3][sub.i];
+  const r = (a, b) => '<div class="row"><span class="mut">' + a + '</span><span class="sp">' + esc(b) + '</span></div>';
+  return '<span class="tag">' + esc(it[0]) + '</span><h1>' + esc(w[0]) + '</h1>' +
+    '<div class="card">' + r('Цель', w[1]) + r('Инвентарь', w[2]) + r('Время', w[3]) + r('Формат', w[4]) + '</div>' +
+    '<h2>Упражнения</h2><ol class="ex">' + w[5].map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>' +
+    '<h2>Отдых</h2><p>' + esc(w[6]) + '</p><h2>Заминка</h2><p>' + esc(w[7]) + '</p>' +
+    '<p class="mut sm" style="margin-top:18px">Перед началом — 5 минут разминки. ' + NOTE + (sub.n === 'Тренажёрный зал' ? ' Вес подбирай так, чтобы последние 1–2 повтора давались тяжело, но с чистой техникой.' : '') + '</p>' +
+    '<button class="btn" data-a="wk" data-v="' + esc(w[0]) + '" data-d="' + esc(it[0]) + '">Записать эту тренировку</button>';
+}
+
+function report() {
+  return '<h1>Записать тренировку</h1>' +
+    (S.wk ? '<button class="chip on" data-a="clrwk">' + esc(S.wk) + ' ✕</button>' : '') +
+    '<label>Формат</label><div class="chips">' + CATS.map(x => '<button class="chip' + (S.dir === x[0] ? ' on' : '') + '" data-a="dir" data-v="' + esc(x[0]) + '">' + esc(x[0]) + '</button>').join('') + '</div>' +
+    '<div id="ownw"' + (S.dir === 'Своя тренировка' ? '' : ' hidden') + '><label for="own">Что делал?</label><input id="own" maxlength="80" placeholder="Например: мотокросс, плавание, вело"></div>' +
+    '<label>Самочувствие</label><div class="feel">' + FEEL.map((t, i) => '<button data-a="feel" data-v="' + (i + 1) + '"' + (S.feel === i + 1 ? ' class="on"' : '') + '>' + t + '<small>' + (i + 1) + '</small></button>').join('') + '</div>' +
+    '<label for="note">Комментарий</label><textarea id="note" maxlength="250" placeholder="Пара слов о тренировке"></textarea>' +
+    '<button class="btn" id="send" data-a="send"' + (S.dir ? '' : ' disabled') + '>Отправить отчёт</button>';
+}
+
+function media() {
+  const L = ART.map((a, i) => [a, i]).filter(x => S.fmt === 'Все' || x[0][0] === S.fmt);
+  return '<h1>Медиа</h1><p class="mut">Истории, люди и спортивная культура.</p>' +
+    '<div class="chips" style="margin:14px 0">' + FMT.map(f => '<button class="chip' + (S.fmt === f ? ' on' : '') + '" data-a="fmt" data-v="' + f + '">' + f + '</button>').join('') + '</div>' +
+    (L.length ? L.map(x => arRow(x[1])).join('') : empty('Пока нет материалов в этом разделе. Редакция готовит первые публикации.'));
+}
+
+function article(i) {
+  const a = ART[i];
+  return '<div class="bn ph" style="aspect-ratio:4/3">' + im(a[5]) + '</div><span class="tag">' + a[0] + ' · ' + dm(a[2]) + '</span><h1>' + esc(a[1]) + '</h1>' +
+    '<p class="mut">' + esc(a[3]) + '</p><p>' + esc(a[4]) + '</p><p class="mut sm">Редакционный материал.</p>' +
+    '<button class="btn o" data-a="share" data-v="' + i + '">Поделиться</button>';
+}
+
+function comm() {
+  const d = S.data, P = d ? d.pub : [];
+  const lst = L => L.length ? L.map(p => '<div class="card"><span class="tag">' + esc(p[0]) + ' · ' + dm(p[3]) + '</span><p><b>' + esc(p[1]) + '</b></p><p>' + esc(p[2]) + '</p></div>').join('') : empty('Пока нет опубликованных материалов.');
+  return bn('community', 'Сообщество') + '<p class="mut">Люди, объединённые движением. Общайся с участниками в Telegram-канале пространства.</p>' +
+    '<div class="acts"><button class="act" data-a="chan"><div><b>Открыть Telegram-канал</b><span>Общение участников и новости</span></div><em>↗</em></button></div>' +
+    '<p class="mut sm" style="margin-top:14px">Материалы участников ниже выходят после проверки редакцией.</p>' +
+    '<h2>Люди пространства</h2>' + (d ? lst(P.filter(p => p[0] !== 'Мероприятие')) : loading()) +
+    '<h2>События</h2>' + (d ? lst(P.filter(p => p[0] === 'Мероприятие')) : loading()) +
+    '<button class="btn" data-a="subm">Предложить материал</button>';
+}
+
+function submit() {
+  return '<h1>Предложить материал</h1><p class="mut">Материал попадёт в редакцию. Публикация — после проверки и оформления.</p>' +
+    '<label for="st">Что отправляешь</label><select id="st">' + TYPES.map(t => '<option>' + t + '</option>').join('') + '</select>' +
+    '<label for="stt">Заголовок</label><input id="stt" maxlength="100">' +
+    '<label for="stx">Текст (до 400 символов)</label><textarea id="stx" maxlength="400"></textarea>' +
+    '<label for="stl">Ссылка на фото или видео (необязательно)</label><input id="stl" maxlength="250" placeholder="https://">' +
+    '<label class="chk"><input type="checkbox" id="stc"><span>Согласен на публикацию материала после проверки редакцией</span></label>' +
+    '<button class="btn" data-a="subsend">Отправить в редакцию</button>';
+}
+
+function me() {
+  const d = S.data, u = tg && tg.initDataUnsafe && tg.initDataUnsafe.user, nm = (u && u.first_name) || 'Участник';
+  return '<div class="ava">' + esc(nm.charAt(0).toUpperCase()) + '</div><h1>' + esc(nm) + '</h1>' +
+    '<p class="mut">Мой профиль. Историю видишь только ты.' + (d && d.since ? ' В пространстве с ' + dm(d.since) + '.' : '') + '</p>' +
+    (d ? '<div class="stat"><div class="card"><b>' + d.mine + '</b><span class="mut sm">отчётов</span></div><div class="card"><b>' + d.days + '</b><span class="mut sm">дней активности</span></div><div class="card"><b>' + d.streak + '</b><span class="mut sm">подряд</span></div></div>' +
+      '<h2>История отчётов</h2>' + (d.hist.length ? d.hist.map(x => '<div class="row"><span>' + esc(x[2] ? x[2] + ' · ' + x[1] : x[1]) + '</span><span class="mut">' + (FEEL[x[3] - 1] || '') + ' ' + dm(x[0]).slice(0, 5) + '</span></div>').join('') : empty('Пока нет отчётов.')) +
+      '<h2>Мои материалы</h2>' + (d.subs.length ? d.subs.map(x => '<div class="row"><span>' + esc(x[2]) + '</span><span class="mut">' + esc(x[3]) + '</span></div>').join('') : empty('Ты ещё не отправлял материалы.')) : loading());
 }
 
 function call(body) {
@@ -106,35 +301,86 @@ function call(body) {
     const cb = 'cb' + Date.now() + Math.floor(Math.random() * 1000);
     const q = new URLSearchParams({ ...body, initData: tg ? tg.initData : '', cb });
     const s = document.createElement('script');
-    const t = setTimeout(() => done(new Error('нет ответа от скрипта')), 20000);
+    const t = setTimeout(() => done(new Error('timeout')), 10000);
     function done(err, data) { clearTimeout(t); delete window[cb]; s.remove(); err ? reject(err) : resolve(data); }
     window[cb] = j => j.ok ? done(null, j.stats) : done(new Error(j.error));
-    s.onerror = () => done(new Error('скрипт недоступен'));
+    s.onerror = () => done(new Error('network'));
     s.src = API + '?' + q;
     document.head.appendChild(s);
   });
 }
 
 async function load() {
-  try { show(await call({ action: 'stats' })); }
-  catch (e) { $('people').textContent = 'Ошибка v3: ' + e.message + '. Данные Telegram: ' + (tg && tg.initData ? tg.initData.length : 0) + ' симв.'; }
+  for (let i = 0; i < 3; i++) {
+    try { S.data = await call({ action: 'stats' }); S.err = 0; if (!isForm()) draw(); return; }
+    catch (e) { if (i < 2) await sleep(1500); }
+  }
+  S.err = 1; if (!isForm()) draw();
 }
 
-$('send').onclick = async () => {
-  $('send').disabled = true;
-  say('Отправляем…');
-  try {
-    const s = await call({ action: 'report', sport, feel, note: $('note').value.trim() });
-    show(s);
-    say('Отчёт принят. Серия: ' + s.streak + ' дн.');
-    $('note').value = '';
-    if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
-  } catch (e) {
-    say('Не получилось отправить: ' + e.message, true);
+// Отправка с защитой от дублей: один rid на одно нажатие, кнопка блокируется
+async function send(payload, ok, okMsg, failMsg, grew) {
+  if (S.busy) return;
+  S.busy = 1;
+  const before = S.data ? grew(S.data) : -1;
+  payload.rid = Date.now() + 'r' + Math.floor(Math.random() * 1e6);
+  let s = null;
+  try { s = await call(payload); }
+  catch (e) {
+    await sleep(2500);
+    try { const t = await call({ action: 'stats' }); if (before >= 0 && grew(t) > before) s = t; } catch (x) {}
   }
-  check();
-};
+  S.busy = 0;
+  if (s) { S.data = s; S.err = 0; ok(); toast(okMsg(s)); }
+  else toast(failMsg);
+}
 
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  const a = b.dataset.a, v = b.dataset.v;
+  if (a === 'go') nav(v);
+  else if (a === 'open') { const p = v.split('|'); nav(p[0], { k: p[1], n: p[2] }); }
+  else if (a === 'wd') { const p = v.split('|'); nav('train', { k: 'w', t: p[0], n: p[1], i: +p[2] }); }
+  else if (a === 'rep') { if (b.dataset.d) S.dir = b.dataset.d; nav('train', { k: 'rep' }); }
+  else if (a === 'subm') nav('comm', { k: 'sub' });
+  else if (a === 'wk') { S.wk = v; if (b.dataset.d) S.dir = b.dataset.d; nav('train', { k: 'rep' }); }
+  else if (a === 'clrwk') { S.wk = ''; b.remove(); }
+  else if (a === 'fmt') { S.fmt = v; draw(); }
+  else if (a === 'retry') { S.err = 0; draw(); load(); }
+  else if (a === 'dir' || a === 'feel') {
+    if (a === 'dir') S.dir = v; else S.feel = +v;
+    [...b.parentNode.children].forEach(c => c.classList.toggle('on', c === b));
+    if ($('send')) $('send').disabled = !S.dir;
+    if ($('ownw')) $('ownw').hidden = S.dir !== 'Своя тренировка';
+  }
+  else if (a === 'send') {
+    if (!S.dir || S.busy) return;
+    b.disabled = true;
+    send({ action: 'report', sport: S.dir, workout: S.dir === 'Своя тренировка' ? $('own').value.trim() : S.wk, feel: S.feel, note: $('note').value.trim() },
+      () => { S.dir = null; S.wk = ''; S.feel = 0; nav('train'); },
+      s => 'Отчёт принят. Серия: ' + s.streak + ' дн.',
+      'Не удалось отправить. Проверь соединение и повтори.', d => d.mine);
+    setTimeout(() => { if ($('send') && S.dir) $('send').disabled = false; }, 15000);
+  }
+  else if (a === 'subsend') {
+    const ti = $('stt').value.trim(), tx = $('stx').value.trim();
+    if (ti.length < 3 || tx.length < 10) return toast('Добавь заголовок и текст (от 10 символов).');
+    if (!$('stc').checked) return toast('Нужно согласие на публикацию после проверки.');
+    b.disabled = true;
+    send({ action: 'submit', type: $('st').value, title: ti, text: tx, link: $('stl').value.trim() },
+      () => nav('comm'), () => 'Материал отправлен в редакцию.',
+      'Не удалось отправить. Проверь соединение и повтори.', d => d.subs.length);
+    setTimeout(() => { b.disabled = false; }, 15000);
+  }
+  else if (a === 'chan') { tg && tg.openTelegramLink ? tg.openTelegramLink(CHANNEL) : window.open(CHANNEL, '_blank'); }
+  else if (a === 'music') { tg && tg.openLink ? tg.openLink(MUSIC) : window.open(MUSIC, '_blank'); }
+  else if (a === 'share') {
+    const u = 'https://t.me/share/url?url=' + encodeURIComponent(BOT) + '&text=' + encodeURIComponent(ART[v][1]);
+    tg && tg.openTelegramLink ? tg.openTelegramLink(u) : window.open(u, '_blank');
+  }
+});
+
+draw();
 load();
 </script>
 </body>
